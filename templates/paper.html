@@ -1,0 +1,103 @@
+<!-- templates/paper.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Question Paper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .paper-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .question-group {
+            margin-bottom: 2.5rem;
+        }
+        .main-question-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+        .sub-question-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .sub-question-letter {
+            width: 1.5rem;
+            flex-shrink: 0;
+            font-weight: bold;
+            color: #4a5568;
+            margin-right: 0.5rem;
+            text-align: right;
+        }
+        .sub-question-content {
+            flex-grow: 1;
+        }
+        .question-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+        .question-meta {
+            font-size: 0.875rem;
+            color: #718096;
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paper-container">
+        <header class="header">
+            <h1 class="text-2xl font-bold text-gray-800">Generated Question Paper</h1>
+            <p class="text-md text-gray-600 mt-2">Total Marks: {{ total_marks }}</p>
+        </header>
+
+        {% set alphabet = "abcdefghijklmnopqrstuvwxyz" %}
+        {% for main_q_num, sub_q_list in questions.items() %}
+        <div class="question-group">
+            <div class="main-question-number">Q{{ main_q_num }}</div>
+            <ol class="question-list">
+                {% for sub_q in sub_q_list %}
+                <li class="sub-question-item">
+                    <div class="sub-question-letter">{{ alphabet[loop.index-1] }})</div>
+                    <div class="sub-question-content">
+                        <p class="question-text">{{ sub_q.text }}</p>
+                        <div class="question-meta">
+                            <span>Marks: {{ sub_q.marks }}</span>
+                            <span>CO: {{ sub_q.co }}</span>
+                        </div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+        {% endfor %}
+
+        <div class="mt-8 pt-4 border-t-2 text-center text-gray-500">
+            End of Paper
+        </div>
+    </div>
+
+</body>
+</html>

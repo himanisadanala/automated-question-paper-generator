@@ -1,0 +1,17 @@
+<!-- templates/error.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-xl text-center">
+        <h1 class="text-3xl font-bold text-red-800 mb-6">An Error Occurred</h1>
+        <p class="text-red-600">{{ message }}</p>
+        <a href="/" class="mt-6 inline-block py-2 px-4 bg-red-600 text-white font-semibold rounded-md hover:bg-red-700">Go Back</a>
+    </div>
+</body>
+</html>
